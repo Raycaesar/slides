@@ -1,0 +1,334 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="命题逻辑的表列式演算——逻辑学课程试讲">
+<meta name="author" content="祝瑞">
+<title>命题逻辑的表列式演算｜祝瑞</title>
+<link rel="stylesheet" href="dist/reset.css">
+<link rel="stylesheet" href="dist/reveal.css">
+<style>
+:root{
+  --navy:#202b3b; --navy2:#182433; --panel:#273645; --panel2:#1b2736;
+  --blue:#5f97b7; --green:#43c176; --cream:#f1edd9; --brick:#d45232;
+  --red:#e43f2e; --orange:#f39a12; --lime:#9fd20d;
+  --text:#f7f6f1; --muted:#c6ced6; --line:rgba(255,255,255,.17);
+}
+html,body,.reveal-viewport{width:100%;height:100%;margin:0;background:var(--navy)!important;overflow:hidden}
+.reveal{font-family:"Noto Sans SC","Source Han Sans SC","Microsoft YaHei",Arial,sans-serif;color:var(--text);font-size:38px;background:var(--navy)}
+.reveal::before{content:"";position:fixed;left:0;top:0;right:0;height:12px;background:linear-gradient(90deg,var(--red) 0 33.33%,var(--orange) 33.33% 66.66%,var(--lime) 66.66%);z-index:99}
+.reveal .slides{background:var(--navy);text-align:left}
+.reveal .slides section{box-sizing:border-box;width:100%;height:100%;padding:40px 58px 34px;background:var(--navy);overflow:hidden}
+.reveal h1,.reveal h2,.reveal h3,.reveal h4{font-family:inherit;text-transform:none;color:var(--text);letter-spacing:.01em;margin:0;font-weight:750}
+.reveal h1{font-size:2.05em;line-height:1.1}
+.reveal h2{font-size:1.28em;line-height:1.18;margin-bottom:18px}
+.reveal h3{font-size:.86em}.reveal h4{font-size:.68em;color:var(--cream);margin-bottom:10px}
+.reveal p,.reveal li{line-height:1.46}.reveal strong{color:#fff}.reveal em{font-style:normal;color:var(--green)}
+.eyebrow{font-size:.42em;letter-spacing:.17em;color:var(--orange);font-weight:800;margin-bottom:12px;text-transform:uppercase}
+.footer{position:absolute;left:58px;bottom:18px;font-size:.30em;color:#86929d}
+.title-slide{display:flex!important;justify-content:center;flex-direction:column;padding-left:82px!important;position:relative}
+.title-slide::after{content:"";position:absolute;right:0;bottom:0;width:35%;height:29%;background:linear-gradient(90deg,var(--blue) 0 20%,#293746 20% 40%,var(--green) 40% 60%,var(--cream) 60% 80%,var(--brick) 80%);clip-path:polygon(12% 0,100% 0,100% 100%,0 100%)}
+.title-wrap{width:67%;position:relative;z-index:2}.subtitle{font-size:.72em;color:var(--muted);margin-top:19px}.speaker{font-size:.64em;margin-top:34px;color:var(--cream)}.speaker span{color:var(--muted);margin-left:18px;font-weight:400}.accent{width:92px;height:6px;background:var(--orange);margin-top:25px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:20px}.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.card{background:var(--panel);border:1px solid rgba(255,255,255,.11);padding:18px 20px;border-radius:4px}.card.blue{border-top:6px solid var(--blue)}.card.green{border-top:6px solid var(--green)}.card.brick{border-top:6px solid var(--brick)}
+.lead{font-size:.65em;color:var(--muted);line-height:1.48}.small{font-size:.56em;color:var(--muted);line-height:1.45}.mini{font-size:.58em;line-height:1.45}
+.callout{background:rgba(255,255,255,.055);border-left:6px solid var(--orange);padding:12px 16px;margin-top:14px;font-size:.61em;line-height:1.42}.principle{background:#2b3a49;border-left:7px solid var(--green);padding:12px 17px;font-size:.64em;margin-bottom:16px}
+.formula{font-family:"Times New Roman","STIX Two Text",serif;background:var(--navy2);padding:12px 14px;text-align:center;font-size:.78em;border:1px solid rgba(255,255,255,.10)}
+.rule-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}.rule-grid.three{grid-template-columns:repeat(3,1fr)}
+.rule-card{background:var(--panel);border:1px solid rgba(255,255,255,.12);min-height:235px;padding:16px 18px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;position:relative}
+.rule-card.blue{border-top:6px solid var(--blue)}.rule-card.green{border-top:6px solid var(--green)}.rule-card.brick{border-top:6px solid var(--brick)}.rule-card.orange{border-top:6px solid var(--orange)}
+.rule-name{position:absolute;left:14px;top:11px;font-size:.37em;color:var(--muted);font-weight:700;letter-spacing:.04em}.rule-top{font-family:"Times New Roman",serif;font-size:.96em;margin-top:10px}.rule-arrow{font-size:.82em;line-height:1;color:var(--muted);margin:9px 0}.rule-bottom{font-family:"Times New Roman",serif;font-size:.86em;line-height:1.2}.rule-semantics{font-size:.42em;color:var(--muted);margin-top:14px;line-height:1.35}
+.branch-row{display:flex;justify-content:center;gap:52px;align-items:flex-start;font-family:"Times New Roman",serif;font-size:.86em}.branch-lines{font-size:.9em;color:var(--muted);letter-spacing:1.2em;margin-left:1.2em;line-height:1}
+.svgbox{background:#233241;border:1px solid rgba(255,255,255,.13);padding:8px 12px;border-radius:4px}.svgbox svg{display:block;margin:auto;overflow:visible}.tree-line{stroke:#e9edf0;stroke-width:2.2}.tree-dim{stroke:#70808f;stroke-width:1.5}.tree-text{fill:#f7f6f1;font-size:24px;font-family:"Noto Sans SC","Microsoft YaHei",sans-serif}.tree-math{fill:#f7f6f1;font-size:24px;font-family:"Times New Roman",serif}.label{fill:#bfc8d0;font-size:16px}.label2{fill:#f39a12;font-size:16px;font-weight:700}.closed{fill:#d45232;font-size:35px;font-weight:800}.open{fill:#43c176;font-size:20px;font-weight:800}.result{font-size:.60em;background:var(--navy2);border-top:5px solid var(--blue);padding:11px 14px;text-align:center;margin-bottom:12px}.steps{font-size:.61em;margin:.2em 0 0;padding-left:1.25em}.steps li{margin:.45em 0}.tag{display:inline-block;font-size:.36em;padding:3px 8px;margin-right:7px;background:#344759;color:var(--cream);vertical-align:4px}.truth{width:100%;border-collapse:collapse;font-size:.52em;margin-top:12px}.truth th,.truth td{border:1px solid rgba(255,255,255,.18);padding:7px 8px;text-align:center}.truth th{background:#314354}.yes{color:var(--green);font-weight:800}.no{color:#ef7d61;font-weight:800}.literal-list{font-size:.59em;line-height:1.65}.literal-list strong{color:var(--orange)}
+.meta-card{padding:17px 18px;background:var(--panel);border-top:6px solid var(--blue);font-size:.57em;line-height:1.46}.meta-card:nth-child(2){border-top-color:var(--green)}.meta-card:nth-child(3){border-top-color:var(--brick)}
+.quiz{font-size:.62em;background:var(--navy2);border-left:6px solid var(--orange);padding:14px 17px;margin-top:16px;line-height:1.5}
+.reveal .fragment{opacity:0;visibility:hidden}.reveal .fragment.visible{opacity:1;visibility:visible}
+</style>
+</head>
+<body>
+<div class="reveal"><div class="slides">
+
+<section class="title-slide">
+  <div class="title-wrap">
+    <div class="eyebrow">逻辑学课程试讲 · 25 分钟</div>
+    <h1>命题逻辑的<br>表列式演算</h1>
+    <div class="subtitle">从有效性检验到反模型构造</div>
+    <div class="accent"></div>
+    <div class="speaker">祝瑞 <span>Semantic / Analytic Tableaux</span></div>
+  </div>
+  <aside class="notes">0:00–0:40。开场一句：今天只做一件事——用一棵会“长出来”的树判断公式和论证是否有效，并在无效时直接读出反模型。</aside>
+</section>
+
+<section>
+  <div class="eyebrow">01 · WHY TABLEAUX?</div>
+  <h2>为什么选择表列式演算？</h2>
+  <div class="grid3">
+    <div class="card blue">
+      <h4>公理证明：向前寻找</h4>
+      <p class="lead">Hilbert 系统结构简洁、适合元理论研究，但实际证明常要求先“猜”出合适的中间公式。</p>
+      <div class="formula">$\vdash p\to p$</div>
+      <p class="small">证明短公式也可能经历并不直观的公理实例与 MP。</p>
+    </div>
+    <div class="card green fragment" data-fragment-index="1">
+      <h4>表列证明：反向分析</h4>
+      <p class="lead">从希望排除的反例条件出发，把复杂公式不断分解为更简单的满足条件。</p>
+      <div class="formula">$\models\varphi\quad\Longleftrightarrow\quad\neg\varphi\text{ 不可满足}$</div>
+      <p class="small">证明搜索的方向由公式结构本身提供。</p>
+    </div>
+    <div class="card brick fragment" data-fragment-index="2">
+      <h4>失败也有信息</h4>
+      <p class="lead">如果树不能完全闭合，完整开放分支往往直接编码一个使前提真、结论假的反模型。</p>
+      <div class="formula">OPEN $\Rightarrow$ countermodel</div>
+      <p class="small">这也是 tableau 与自动定理证明联系最直接的地方。</p>
+    </div>
+  </div>
+  <div class="callout fragment" data-fragment-index="3"><strong>今天的三个目标：</strong>读懂分支与闭合；理解七条命题规则为什么成立；用表列分别处理一个重言式、一个有效论证和一个无效论证。</div>
+  <div class="footer">命题逻辑的表列式演算 · 祝瑞</div>
+  <aside class="notes">0:40–3:20。不要贬低 Hilbert 系统，只强调 proof search 直观性差异。三栏逐步出现，最后给学习目标。</aside>
+</section>
+
+<section>
+  <div class="eyebrow">02 · CORE IDEA</div>
+  <h2>一条分支，代表一种“这些公式可以同时为真”的尝试</h2>
+  <div class="grid2" style="grid-template-columns:.72fr 1.28fr">
+    <div class="card">
+      <h4>四个关键词</h4>
+      <ol class="steps">
+        <li><strong>根</strong>：待检验的反例条件。</li>
+        <li><strong>分支</strong>：一种可能的满足方式。</li>
+        <li><strong>闭合</strong>：同一分支出现 $A$ 与 $\neg A$。</li>
+        <li><strong>完整开放</strong>：没有矛盾，而且所有可分解公式都已处理。</li>
+      </ol>
+      <div class="callout">完整开放分支不是“证明没做完”，而是一个<strong>模型候选</strong>。</div>
+    </div>
+    <div class="svgbox">
+      <svg viewBox="0 0 680 420" width="100%" height="455">
+        <g class="fragment" data-fragment-index="1">
+          <text class="label2" x="340" y="30" text-anchor="middle">根：尝试满足 p ∨ q 与 ¬p</text>
+          <text class="tree-math" x="340" y="78" text-anchor="middle">p ∨ q</text>
+          <text class="tree-math" x="340" y="116" text-anchor="middle">¬p</text>
+        </g>
+        <g class="fragment" data-fragment-index="2">
+          <line class="tree-line" x1="340" y1="135" x2="190" y2="215"/>
+          <line class="tree-line" x1="340" y1="135" x2="490" y2="215"/>
+          <text class="tree-math" x="190" y="255" text-anchor="middle">p</text>
+          <text class="tree-math" x="490" y="255" text-anchor="middle">q</text>
+          <text class="label" x="340" y="196" text-anchor="middle">由 p ∨ q：分成两种满足方式</text>
+        </g>
+        <g class="fragment" data-fragment-index="3">
+          <text class="closed" x="190" y="315" text-anchor="middle">×</text>
+          <text class="label" x="190" y="346" text-anchor="middle">p 与 ¬p</text>
+        </g>
+        <g class="fragment" data-fragment-index="4">
+          <text class="open" x="490" y="315" text-anchor="middle">OPEN</text>
+          <text class="label" x="490" y="346" text-anchor="middle">¬p, q 可同时为真</text>
+          <text class="label2" x="490" y="389" text-anchor="middle">读出：p = 0, q = 1</text>
+        </g>
+      </svg>
+    </div>
+  </div>
+  <div class="footer">命题逻辑的表列式演算 · 祝瑞</div>
+  <aside class="notes">3:20–5:40。这一页必须点击着讲：先根，再分支，再左支闭合，最后右支开放并读出赋值。</aside>
+</section>
+
+<section>
+  <div class="eyebrow">03 · NON-BRANCHING RULES</div>
+  <h2>不分支规则：这些条件必须同时成立</h2>
+  <div class="principle">如果公式为真要求若干条件<strong>同时</strong>为真，就把它们放在同一条分支上。</div>
+  <div class="rule-grid">
+    <div class="rule-card blue fragment" data-fragment-index="1">
+      <div class="rule-name">CONJUNCTION</div><div class="rule-top">$A\land B$</div><div class="rule-arrow">↓</div><div class="rule-bottom">$A$<br>$B$</div><div class="rule-semantics">$A\land B$ 真，当且仅当 $A,B$ 都真。</div>
+    </div>
+    <div class="rule-card green fragment" data-fragment-index="2">
+      <div class="rule-name">DOUBLE NEGATION</div><div class="rule-top">$\neg\neg A$</div><div class="rule-arrow">↓</div><div class="rule-bottom">$A$</div><div class="rule-semantics">双重否定不改变真值。</div>
+    </div>
+    <div class="rule-card orange fragment" data-fragment-index="3">
+      <div class="rule-name">NEGATED DISJUNCTION</div><div class="rule-top">$\neg(A\lor B)$</div><div class="rule-arrow">↓</div><div class="rule-bottom">$\neg A$<br>$\neg B$</div><div class="rule-semantics">“A 或 B”为假，必须 A、B 都假。</div>
+    </div>
+    <div class="rule-card brick fragment" data-fragment-index="4">
+      <div class="rule-name">NEGATED CONDITIONAL</div><div class="rule-top">$\neg(A\to B)$</div><div class="rule-arrow">↓</div><div class="rule-bottom">$A$<br>$\neg B$</div><div class="rule-semantics">条件句为假的唯一情形：前件真、后件假。</div>
+    </div>
+  </div>
+  <div class="footer">命题逻辑的表列式演算 · 祝瑞</div>
+  <aside class="notes">5:40–7:50。四张卡片一张张出现。重点讲 ∧ 与 ¬→，另外两条快速过。规则不是背诵，而是从真值条件推出。</aside>
+</section>
+
+<section>
+  <div class="eyebrow">04 · BRANCHING RULES</div>
+  <h2>分支规则：公式有不同的满足方式</h2>
+  <div class="principle">如果公式为真只要求若干候选条件中<strong>至少一种</strong>成立，就必须保留不同可能性，因此分支。</div>
+  <div class="rule-grid three">
+    <div class="rule-card blue fragment" data-fragment-index="1">
+      <div class="rule-name">DISJUNCTION</div><div class="rule-top">$A\lor B$</div><div class="branch-lines">↙ ↘</div><div class="branch-row"><span>$A$</span><span>$B$</span></div><div class="rule-semantics">至少 A、B 中一个为真。</div>
+    </div>
+    <div class="rule-card green fragment" data-fragment-index="2">
+      <div class="rule-name">CONDITIONAL</div><div class="rule-top">$A\to B$</div><div class="branch-lines">↙ ↘</div><div class="branch-row"><span>$\neg A$</span><span>$B$</span></div><div class="rule-semantics">条件句为真：A 假，或者 B 真。</div>
+    </div>
+    <div class="rule-card brick fragment" data-fragment-index="3">
+      <div class="rule-name">NEGATED CONJUNCTION</div><div class="rule-top">$\neg(A\land B)$</div><div class="branch-lines">↙ ↘</div><div class="branch-row"><span>$\neg A$</span><span>$\neg B$</span></div><div class="rule-semantics">合取为假：至少有一个合取支为假。</div>
+    </div>
+  </div>
+  <div class="callout fragment" data-fragment-index="4"><strong>证明搜索策略：</strong>通常先展开不分支公式，再处理分支公式。这样可以减少同一信息在多个分支中的重复。</div>
+  <div class="footer">命题逻辑的表列式演算 · 祝瑞</div>
+  <aside class="notes">7:50–10:00。重点问：为什么 A→B 要分支？由真值表：只有 A 真 B 假时为假，所以为真相当于 ¬A 或 B。</aside>
+</section>
+
+<section>
+  <div class="eyebrow">05 · TAUTOLOGY</div>
+  <h2>例一：证明 Peirce 律是重言式</h2>
+  <div class="result">$\models\varphi\quad\Longleftrightarrow\quad$ 从 $\neg\varphi$ 开始的<strong>完整表列全部闭合</strong></div>
+  <div class="grid2" style="grid-template-columns:.30fr .70fr;gap:18px">
+    <div class="card">
+      <h4>目标公式</h4><div class="formula">$\varphi=((p\to q)\to p)\to p$</div>
+      <ol class="steps">
+        <li class="fragment" data-fragment-index="1">否定目标，寻找反例。</li>
+        <li class="fragment" data-fragment-index="3">应用 $\neg\to$ 与 $\to$ 规则。</li>
+        <li class="fragment" data-fragment-index="6">所有可能性都矛盾。</li>
+      </ol>
+    </div>
+    <div class="svgbox">
+      <svg viewBox="0 0 720 590" width="100%" height="520">
+        <g class="fragment" data-fragment-index="1">
+          <text class="tree-math" x="360" y="38" text-anchor="middle">1. ¬(((p→q)→p)→p)</text>
+        </g>
+        <g class="fragment" data-fragment-index="2">
+          <line class="tree-line" x1="360" y1="52" x2="360" y2="102"/>
+          <text class="tree-math" x="360" y="132" text-anchor="middle">2. (p→q)→p</text>
+          <text class="tree-math" x="360" y="167" text-anchor="middle">3. ¬p</text>
+          <text class="label2" x="485" y="150">1, ¬→</text>
+        </g>
+        <g class="fragment" data-fragment-index="3">
+          <line class="tree-line" x1="360" y1="184" x2="220" y2="257"/>
+          <line class="tree-line" x1="360" y1="184" x2="500" y2="257"/>
+          <text class="tree-math" x="220" y="292" text-anchor="middle">4. ¬(p→q)</text>
+          <text class="tree-math" x="500" y="292" text-anchor="middle">5. p</text>
+          <text class="label2" x="360" y="237" text-anchor="middle">2, →</text>
+        </g>
+        <g class="fragment" data-fragment-index="4">
+          <text class="closed" x="500" y="348" text-anchor="middle">×</text>
+          <text class="label" x="500" y="378" text-anchor="middle">3, 5</text>
+        </g>
+        <g class="fragment" data-fragment-index="5">
+          <line class="tree-line" x1="220" y1="307" x2="220" y2="373"/>
+          <text class="tree-math" x="220" y="405" text-anchor="middle">6. p</text>
+          <text class="tree-math" x="220" y="440" text-anchor="middle">7. ¬q</text>
+          <text class="label2" x="90" y="417">4, ¬→</text>
+        </g>
+        <g class="fragment" data-fragment-index="6">
+          <text class="closed" x="220" y="498" text-anchor="middle">×</text>
+          <text class="label" x="220" y="528" text-anchor="middle">3, 6</text>
+          <text class="label2" x="480" y="517" text-anchor="middle">全部闭合 ⇒ ⊨ φ</text>
+        </g>
+      </svg>
+    </div>
+  </div>
+  <div class="footer">命题逻辑的表列式演算 · 祝瑞</div>
+  <aside class="notes">10:00–14:00。这里一定慢下来点击。每一步让树长出来，再点出右支冲突，接着继续左支，最后第二处冲突。结束时回到“反例搜索失败，所以永真”。</aside>
+</section>
+
+<section>
+  <div class="eyebrow">06 · VALID ARGUMENT</div>
+  <h2>例二：检验一个论证是否有效</h2>
+  <div class="result">$\Gamma\models\varphi\quad\Longleftrightarrow\quad\Gamma\cup\{\neg\varphi\}$ 的完整表列全部闭合</div>
+  <div class="grid2" style="grid-template-columns:.27fr .73fr;gap:18px">
+    <div class="card">
+      <h4>待检验论证</h4>
+      <div class="formula">$(p\lor\neg r)\land(q\to r)\ \vdash\ q\to p$</div>
+      <p class="lead">把<strong>前提</strong>与<strong>否定结论</strong>一起放在根部，尝试构造“前提全真、结论为假”的反例。</p>
+    </div>
+    <div class="svgbox">
+      <svg viewBox="0 0 820 640" width="100%" height="520">
+        <g class="fragment" data-fragment-index="1"><text class="tree-math" x="410" y="34" text-anchor="middle">1. (p∨¬r)∧(q→r)</text><text class="tree-math" x="410" y="70" text-anchor="middle">2. ¬(q→p)</text></g>
+        <g class="fragment" data-fragment-index="2"><line class="tree-line" x1="410" y1="84" x2="410" y2="120"/><text class="tree-math" x="410" y="151" text-anchor="middle">3. p∨¬r</text><text class="tree-math" x="410" y="186" text-anchor="middle">4. q→r</text></g>
+        <g class="fragment" data-fragment-index="3"><line class="tree-line" x1="410" y1="200" x2="410" y2="234"/><text class="tree-math" x="410" y="265" text-anchor="middle">5. q</text><text class="tree-math" x="410" y="300" text-anchor="middle">6. ¬p</text></g>
+        <g class="fragment" data-fragment-index="4"><line class="tree-line" x1="410" y1="315" x2="275" y2="374"/><line class="tree-line" x1="410" y1="315" x2="545" y2="374"/><text class="tree-math" x="275" y="409" text-anchor="middle">7. p</text><text class="tree-math" x="545" y="409" text-anchor="middle">8. ¬r</text></g>
+        <g class="fragment" data-fragment-index="5"><text class="closed" x="275" y="464" text-anchor="middle">×</text><text class="label" x="275" y="494" text-anchor="middle">6, 7</text></g>
+        <g class="fragment" data-fragment-index="6"><line class="tree-line" x1="545" y1="424" x2="465" y2="486"/><line class="tree-line" x1="545" y1="424" x2="625" y2="486"/><text class="tree-math" x="465" y="520" text-anchor="middle">9. ¬q</text><text class="tree-math" x="625" y="520" text-anchor="middle">10. r</text></g>
+        <g class="fragment" data-fragment-index="7"><text class="closed" x="465" y="571" text-anchor="middle">×</text><text class="label" x="465" y="600" text-anchor="middle">5, 9</text></g>
+        <g class="fragment" data-fragment-index="8"><text class="closed" x="625" y="571" text-anchor="middle">×</text><text class="label" x="625" y="600" text-anchor="middle">8, 10</text><text class="label2" x="740" y="587" text-anchor="middle">全部闭合</text></g>
+      </svg>
+    </div>
+  </div>
+  <div class="footer">命题逻辑的表列式演算 · 祝瑞</div>
+  <aside class="notes">14:00–17:30。此处比 Peirce 快。重点不是规则本身，而是论证检验的语义：前提真、结论假这种反例条件最终无法实现。</aside>
+</section>
+
+<section>
+  <div class="eyebrow">07 · COUNTERMODEL</div>
+  <h2>例三：开放分支如何生成反模型？</h2>
+  <div class="grid2" style="grid-template-columns:1.08fr .92fr;gap:18px">
+    <div class="svgbox">
+      <div class="result" style="margin:0 0 4px">$(p\to q)\land r\ \vdash\ q\to(p\land r)$</div>
+      <svg viewBox="0 0 720 650" width="100%" height="500">
+        <g class="fragment" data-fragment-index="1"><text class="tree-math" x="360" y="34" text-anchor="middle">1. (p→q)∧r</text><text class="tree-math" x="360" y="70" text-anchor="middle">2. ¬(q→(p∧r))</text></g>
+        <g class="fragment" data-fragment-index="2"><line class="tree-line" x1="360" y1="84" x2="360" y2="120"/><text class="tree-math" x="360" y="151" text-anchor="middle">3. p→q</text><text class="tree-math" x="360" y="186" text-anchor="middle">4. r</text></g>
+        <g class="fragment" data-fragment-index="3"><line class="tree-line" x1="360" y1="200" x2="360" y2="234"/><text class="tree-math" x="360" y="265" text-anchor="middle">5. q</text><text class="tree-math" x="360" y="300" text-anchor="middle">6. ¬(p∧r)</text></g>
+        <g class="fragment" data-fragment-index="4"><line class="tree-line" x1="360" y1="315" x2="240" y2="377"/><line class="tree-line" x1="360" y1="315" x2="480" y2="377"/><text class="tree-math" x="240" y="412" text-anchor="middle">7. ¬p</text><text class="tree-math" x="480" y="412" text-anchor="middle">8. ¬r</text></g>
+        <g class="fragment" data-fragment-index="5"><text class="closed" x="480" y="464" text-anchor="middle">×</text><text class="label" x="480" y="494" text-anchor="middle">4, 8</text></g>
+        <g class="fragment" data-fragment-index="6"><line class="tree-line" x1="240" y1="427" x2="160" y2="495"/><line class="tree-line" x1="240" y1="427" x2="320" y2="495"/><text class="tree-math" x="160" y="530" text-anchor="middle">9. ¬p</text><text class="tree-math" x="320" y="530" text-anchor="middle">10. q</text></g>
+        <g class="fragment" data-fragment-index="7"><text class="open" x="160" y="583" text-anchor="middle">OPEN</text><text class="open" x="320" y="583" text-anchor="middle">OPEN</text><text class="label2" x="240" y="625" text-anchor="middle">完整开放支包含 ¬p, q, r</text></g>
+      </svg>
+    </div>
+    <div>
+      <div class="card fragment" data-fragment-index="8">
+        <h4>从文字读取赋值</h4>
+        <div class="literal-list"><strong>¬p</strong> ⇒ p = 0<br><strong>q</strong> ⇒ q = 1<br><strong>r</strong> ⇒ r = 1</div>
+        <table class="truth"><thead><tr><th>p</th><th>q</th><th>r</th><th>前提</th><th>结论</th></tr></thead><tbody><tr><td>0</td><td>1</td><td>1</td><td class="yes">1</td><td class="no">0</td></tr></tbody></table>
+      </div>
+      <div class="callout fragment" data-fragment-index="9"><strong>所以：</strong>这个赋值让前提为真而结论为假，它就是原论证的反模型。表列没有“失败”；它告诉我们论证为什么无效。</div>
+    </div>
+  </div>
+  <div class="footer">命题逻辑的表列式演算 · 祝瑞</div>
+  <aside class="notes">17:30–21:20。点击到 OPEN 时停一下，问“现在我们得到了什么？”再点出右侧赋值与真值验证。这是全场高潮。</aside>
+</section>
+
+<section>
+  <div class="eyebrow">08 · WHY IT WORKS</div>
+  <h2>为什么它不仅是画树，而且是一种判定方法？</h2>
+  <div class="grid3">
+    <div class="meta-card fragment" data-fragment-index="1"><strong>规则保留可满足性</strong><br><br>每条规则都只是把联结词的真值条件显式写出来。展开不会凭空制造或消灭真正的满足可能性。</div>
+    <div class="meta-card fragment" data-fragment-index="2"><strong>完整开放支产生模型</strong><br><br>若分支没有矛盾，并且所有复杂公式都已展开，那么依据其中的文字赋值即可构造满足该分支的模型。</div>
+    <div class="meta-card fragment" data-fragment-index="3"><strong>命题情形会终止</strong><br><br>每次规则都把公式分解成真子公式。公式只有有限个子公式，因此系统展开在有限步骤后停止。</div>
+  </div>
+  <div class="result fragment" data-fragment-index="4" style="margin-top:22px">完全闭合 ⇒ 没有反例　｜　完整开放 ⇒ 得到反例　｜　因此重言式问题是可判定的</div>
+  <div class="callout fragment" data-fragment-index="5"><strong>元逻辑上：</strong>前两点分别对应 soundness / completeness 的核心直觉；第三点给出 termination。三者合在一起，才得到一个真正的 decision procedure。</div>
+  <div class="footer">命题逻辑的表列式演算 · 祝瑞</div>
+  <aside class="notes">21:20–23:20。不证明定理，只给直觉。评委会看到你能从课堂算法自然过渡到可靠性、完全性和可判定性。</aside>
+</section>
+
+<section>
+  <div class="eyebrow">09 · SUMMARY</div>
+  <h2>一棵树，三种判断</h2>
+  <div class="grid3">
+    <div class="card blue fragment" data-fragment-index="1"><h4>重言式</h4><div class="formula">$\neg\varphi$ 全部闭合<br>$\Rightarrow\models\varphi$</div></div>
+    <div class="card green fragment" data-fragment-index="2"><h4>有效论证</h4><div class="formula">$\Gamma,\neg\varphi$ 全部闭合<br>$\Rightarrow\Gamma\models\varphi$</div></div>
+    <div class="card brick fragment" data-fragment-index="3"><h4>反模型</h4><div class="formula">存在完整开放支<br>$\Rightarrow$ 读取赋值</div></div>
+  </div>
+  <div class="quiz fragment" data-fragment-index="4"><strong>30 秒课堂检查：</strong>如果从 $\neg\varphi$ 开始的完整表列有一条开放分支，我们能断定关于 $\varphi$ 的什么？这个开放分支又提供了什么？</div>
+  <div class="callout fragment" data-fragment-index="5"><strong>一句话总结：</strong>表列式演算把“是否存在反例”转化为一棵可以机械展开、逐步检查、并在开放时直接读取模型的树。</div>
+  <div class="footer">命题逻辑的表列式演算 · 祝瑞</div>
+  <aside class="notes">23:20–25:00。最后问题停几秒。答案：φ 不是重言式；开放支给出使 ¬φ 为真的赋值，也就是 φ 的反例。</aside>
+</section>
+
+</div></div>
+<script src="dist/reveal.js"></script>
+<script src="plugin/math/math.js"></script>
+<script src="plugin/zoom/zoom.js"></script>
+<script src="plugin/notes/notes.js"></script>
+<script src="plugin/search/search.js"></script>
+<script src="plugin/highlight/highlight.js"></script>
+<script>
+Reveal.initialize({
+  width:1600,height:900,margin:0,minScale:0.2,maxScale:2.0,
+  controls:true,progress:true,center:false,hash:true,
+  transition:'none',backgroundTransition:'none',
+  plugins:[RevealMath.KaTeX,RevealZoom,RevealNotes,RevealSearch,RevealHighlight],
+  katex:{version:'0.16.4',delimiters:[
+    {left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false},
+    {left:'\\(',right:'\\)',display:false},{left:'\\[',right:'\\]',display:true}
+  ]}
+});
+</script>
+</body>
+</html>
